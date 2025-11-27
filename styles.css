@@ -1,0 +1,203 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0b0b0b; /* Netflix dark */
+  color: #e6e6e6;
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* -------------------------------------
+   HEADER
+-------------------------------------- */
+.site-header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 1rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #e50914; /* Netflix red */
+}
+
+.main-nav a {
+  color: #e6e6e6;
+  margin: 0 1rem;
+  text-decoration: none;
+  font-size: 1rem;
+  opacity: 0.9;
+  transition: opacity 0.3s ease;
+}
+
+.main-nav a:hover {
+  opacity: 1;
+}
+
+.actions {
+  color: #e6e6e6;
+}
+
+
+/* -------------------------------------
+   HERO BANNER
+-------------------------------------- */
+.hero {
+  height: 75vh;
+  display: flex;
+  align-items: center;
+  padding: 0 3rem;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.4), #0b0b0b),
+              url('hero-bg.jpg') center/cover no-repeat;
+  margin-bottom: 4rem;
+}
+
+.hero-content h1 {
+  font-size: 4rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.hero-content p {
+  font-size: 1.4rem;
+  margin-bottom: 1.5rem;
+  max-width: 500px;
+  opacity: 0.9;
+}
+
+.cta-btn {
+  background: #e50914;
+  border: none;
+  padding: 0.8rem 2rem;
+  font-size: 1.2rem;
+  color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+.cta-btn:hover {
+  opacity: 0.8;
+}
+
+
+/* -------------------------------------
+   SECTION HEADINGS
+-------------------------------------- */
+section h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  padding: 0 3rem;
+  margin-bottom: 1rem;
+}
+
+
+/* -------------------------------------
+   ROWS (Carousels)
+-------------------------------------- */
+.row-carousel {
+  display: flex;
+  overflow-x: auto;
+  padding: 1rem 3rem 2rem;
+  gap: 1rem;
+  scroll-behavior: smooth;
+}
+
+.row-carousel::-webkit-scrollbar {
+  height: 8px;
+}
+
+.row-carousel::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 10px;
+}
+
+.project-card,
+.skill-card {
+  min-width: 200px;
+  height: 120px;
+  background: #181818;
+  border-radius: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.project-card:hover,
+.skill-card:hover {
+  transform: scale(1.07);
+  background: #242424;
+}
+
+
+/* -------------------------------------
+   ABOUT SECTION
+-------------------------------------- */
+.about {
+  padding: 2rem 3rem 4rem;
+}
+
+.about-card {
+  background: #181818;
+  padding: 2rem;
+  border-radius: 6px;
+  max-width: 600px;
+  line-height: 1.6;
+}
+
+
+/* -------------------------------------
+   FOOTER
+-------------------------------------- */
+.site-footer {
+  text-align: center;
+  padding: 2rem;
+  color: #aaa;
+  margin-top: 4rem;
+  border-top: 1px solid #222;
+}
+
+
+/* -------------------------------------
+   RESPONSIVE
+-------------------------------------- */
+
+@media (max-width: 768px) {
+  .site-header {
+    padding: 1rem 1.5rem;
+  }
+
+  .hero {
+    padding: 0 1.5rem;
+    height: 60vh;
+  }
+
+  .hero-content h1 {
+    font-size: 2.6rem;
+  }
+
+  .row-carousel {
+    padding: 1rem;
+  }
+
+  section h2 {
+    padding: 0 1.5rem;
+  }
+}

@@ -1,0 +1,518 @@
+/* ---------- Full Responsive Redesign (styles.css) ---------- */
+
+/* ---------- Google font (optional) ----------
+   You can also add this in your HTML <head>:
+   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+-----------------------------------------------------------*/
+
+/* === VARIABLES & RESET === */
+:root{
+  --bg: #0b0b0b;
+  --panel: #141414;
+  --muted: #bfbfbf;
+  --text: #e6e6e6;
+  --accent: #e50914;
+  --glass: rgba(0,0,0,0.55);
+  --card-hover: #242424;
+  --gap: 1.25rem;
+  --radius: 8px;
+  --max-width: 1300px;
+  --transition: 280ms cubic-bezier(.2,.9,.2,1);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+  overflow-x:hidden;
+}
+
+/* Utility container */
+.container{
+  width:100%;
+  max-width:var(--max-width);
+  margin:0 auto;
+  padding:0 1.25rem;
+}
+
+/* === HEADER (responsive with optional checkbox toggle) === */
+.site-header{
+  position:fixed;
+  inset:0 auto auto 0;
+  width:100%;
+  z-index:1100;
+  background: linear-gradient(180deg, rgba(11,11,11,0.82), rgba(11,11,11,0.55));
+  backdrop-filter: blur(6px);
+  border-bottom:1px solid rgba(255,255,255,0.03);
+  padding: 1rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--gap);
+  height:68px;
+}
+
+/* Logo */
+.logo{
+  color:var(--accent);
+  font-weight:800;
+  font-size:1.25rem;
+  letter-spacing:0.2px;
+}
+
+/* Nav */
+.main-nav{
+  display:flex;
+  gap:1.2rem;
+  align-items:center;
+  margin-left:1rem;
+}
+
+.main-nav a{
+  color:var(--text);
+  text-decoration:none;
+  font-weight:600;
+  opacity:0.9;
+  padding:0.35rem 0.45rem;
+  border-radius:6px;
+  transition:background var(--transition), opacity var(--transition);
+}
+
+.main-nav a:focus,
+.main-nav a:hover{
+  background:transparent;
+  opacity:1;
+}
+
+/* Actions (search/profile) */
+.header-actions{
+  display:flex;
+  gap:0.75rem;
+  align-items:center;
+  color:var(--muted);
+  font-weight:600;
+}
+
+/* === HERO === */
+.hero{
+  position:relative;
+  height:74vh;
+  min-height:440px;
+  display:flex;
+  align-items:center;
+  color:var(--text);
+  margin-top:68px; /* header height */
+  overflow:hidden;
+padding: 0 3rem;
+background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), #0b0b0b), url(hero-bg.jpg) center / cover no-repeat;
+}
+
+/* hero background layer for subtle zoom */
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image: url('hero-bg.jpg');
+  background-size:cover;
+  background-position:center;
+  transform-origin:center;
+  filter:contrast(105%) saturate(95%);
+  z-index:0;
+  transition:transform 10s linear;
+  will-change:transform;
+}
+
+/* overlay for readable text */
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(180deg, rgba(11,11,11,0.25) 0%, rgba(11,11,11,0.85) 65%);
+  z-index:1;
+}
+
+/* hero inner content */
+.hero-inner{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:var(--max-width);
+  padding:0 1.25rem;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns: 1fr 360px;
+  gap:2rem;
+  align-items:center;
+}
+
+.hero-copy h1{
+  font-size:clamp(2rem, 4.5vw, 4rem);
+  line-height:1.02;
+  margin-bottom:0.6rem;
+  font-weight:800;
+  letter-spacing:-0.02em;
+}
+
+.hero-copy p{
+  color:var(--muted);
+  max-width:56ch;
+  margin-bottom:1rem;
+  font-size:clamp(1rem,1.2vw,1.25rem);
+}
+
+/* hero actions */
+.hero-cta{display:flex;gap:0.75rem;align-items:center}
+.cta-btn{
+  background:var(--accent);
+  border:0;
+  color:white;
+  padding:0.7rem 1.25rem;
+  border-radius:6px;
+  font-weight:700;
+  cursor:pointer;
+  transition:opacity var(--transition);
+}
+.cta-btn.secondary{
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.06);
+  color:var(--text);
+}
+
+/* optional hero thumbnail/profile card */
+.hero-profile{
+  justify-self:end;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  padding:1rem;
+  border-radius:10px;
+  width:100%;
+  max-width:320px;
+  box-shadow: 0 6px 28px rgba(0,0,0,0.6);
+  border:1px solid rgba(255,255,255,0.03);
+}
+
+/* === SECTION TITLES === */
+.section {
+  padding: 2.25rem 0 3rem;
+}
+
+.section h2{
+  margin-bottom:0.8rem;
+    font-size: 2rem;
+    font-weight: 700;
+    padding: 0 3rem;
+}
+
+/* === ROW CAROUSEL ===
+   Keeps horizontal scrollable rows but adapts card sizes per breakpoint
+*/
+.row-carousel{
+  display:flex;
+  gap:1rem;
+  overflow-x:auto;
+  padding:1rem 3rem 2rem;
+  scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;
+}
+
+.row-carousel > *{
+  scroll-snap-align:start;
+}
+
+/* Card base styles */
+.card{
+  min-width:220px;
+  max-width:320px;
+  height:140px;
+  background:var(--panel);
+  border-radius:var(--radius);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:600;
+  text-align:center;
+  padding:0.75rem;
+  transition:transform var(--transition), box-shadow var(--transition), background var(--transition);
+  cursor:pointer;
+  flex-shrink:0;
+}
+
+.card:hover{
+  transform:translateY(-6px) scale(1.03);
+  background:var(--card-hover);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+/* Smaller variant for skill chips */
+.skill-chip{
+  min-width:140px;
+  height:90px;
+  font-size:0.95rem;
+}
+
+/* Project poster look */
+.project-card{
+  min-width:260px;
+  height:160px;
+  background-size:cover;
+  background-position:center;
+  position:relative;
+  overflow:hidden;
+  border-radius:10px;
+}
+
+/* overlay title on project card */
+.project-card .card-title{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  padding:0.75rem;
+  backdrop-filter: blur(6px);
+  background:linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.6) 60%);
+  color:var(--text);
+  font-weight:700;
+}
+
+/* ABOUT SECTION */
+.about-section {
+  width: 100%;
+  background: #000;
+  color: #fff;
+  padding: 100px 5%;
+  display: flex;
+  justify-content: center;
+}
+
+.about-container {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  max-width: 1200px;
+  width: 100%;
+}
+
+/* IMAGE */
+.about-image img {
+  width: 300px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.about-image img:hover {
+  transform: scale(1.05);
+}
+
+/* TEXT CONTENT */
+.about-content h2 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.about-content p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  max-width: 600px;
+  opacity: 0.9;
+  margin-bottom: 30px;
+}
+
+/* RESUME BUTTON */
+.resume-btn {
+  display: inline-block;
+  padding: 12px 22px;
+  background: #e50914; /* Netflix Red */
+  color: #fff;
+  font-size: 1rem;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.resume-btn:hover {
+  background: #b20710;
+  transform: translateY(-3px);
+}
+
+/* --------------------------
+   RESPONSIVE — TABLET
+--------------------------- */
+@media (max-width: 900px) {
+  .about-container {
+   flex-direction: column;
+   text-align: center;
+   gap: 40px;
+  }
+
+  .about-image img {
+    width: 250px;
+    height: 250px;
+  }
+
+  .about-content h2 {
+    font-size: 2.2rem;
+  }
+}
+
+/* --------------------------
+   RESPONSIVE — MOBILE
+--------------------------- */
+@media (max-width: 600px) {
+  .about-section {
+    padding: 70px 5%;
+  }
+
+  .about-image img {
+    width: 180px;
+    height: 180px;
+  }
+
+  .about-content h2 {
+    font-size: 1.9rem;
+  }
+
+  .about-content p {
+    font-size: 1rem;
+  }
+
+  .resume-btn {
+    padding: 10px 18px;
+    font-size: 0.95rem;
+  }
+}
+
+
+/* FOOTER */
+.site-footer{
+  border-top:1px solid rgba(255,255,255,0.03);
+  color:var(--muted);
+  padding:2rem 0;
+  margin-top:3rem;
+  text-align:center;
+}
+
+/* === RESPONSIVE BREAKPOINTS === */
+
+/* Large desktops */
+@media (min-width:1400px){
+  :root{--max-width:1400px}
+  .hero-inner{grid-template-columns:1fr 420px}
+  .project-card{min-width:300px;height:180px}
+  .card{min-width:280px;height:170px}
+}
+
+/* Desktop / laptop */
+@media (min-width:1024px) and (max-width:1399px){
+  :root{--max-width:1200px}
+  .hero-inner{gap:2.5rem}
+}
+
+/* Tablet */
+@media (max-width:1023px){
+  .hero{
+    height:60vh;
+    min-height:360px;
+  }
+  .hero-inner{
+    grid-template-columns:1fr;
+    gap:1.25rem;
+    align-items:start;
+  }
+  .hero-profile{justify-self:start;width:100%}
+  .hero-copy h1{font-size:clamp(1.75rem,4vw,2.25rem)}
+  .project-card{min-width:220px;height:150px}
+  .card{min-width:220px;height:140px}
+}
+
+/* Mobile */
+@media (max-width:767px){
+  .header-inner{height:60px;padding:0.25rem 0}
+  .logo{font-size:1.05rem}
+  /* Collapse nav into hamburger: hide desktop nav */
+  .main-nav{display:none}
+  .header-actions{gap:0.5rem}
+
+  .hero{height:54vh;min-height:340px}
+  .hero-inner{padding:0 0.75rem}
+  .hero-copy p{font-size:0.98rem}
+  .cta-btn{padding:0.6rem 1rem}
+  .project-card{min-width:180px;height:140px}
+  .card{min-width:160px;height:120px}
+  .skill-chip{min-width:120px;height:90px}
+}
+
+/* === MOBILE NAV (OPTIONAL CHECKBOX TOGGLE PATTERN) ===
+   This works only if HTML contains the #nav-toggle input and label (see optional HTML below).
+*/
+#nav-toggle{
+  display:none;
+}
+#nav-toggle:checked + .main-nav{
+  display:flex;
+  flex-direction:column;
+  position:fixed;
+  top:68px;
+  left:0;
+  right:0;
+  background:linear-gradient(180deg, rgba(11,11,11,0.98), rgba(11,11,11,0.98));
+  padding:1rem;
+  gap:0.75rem;
+  z-index:1050;
+}
+.nav-toggle-label{
+  display:none;
+  cursor:pointer;
+  padding:0.35rem;
+  border-radius:6px;
+}
+@media (max-width:767px){
+  .nav-toggle-label{display:inline-flex;align-items:center;gap:0.5rem}
+  .nav-icon{
+    width:26px;height:2px;background:var(--text);position:relative;
+    transition:transform var(--transition);
+  }
+  .nav-icon::before,
+  .nav-icon::after{
+    content:"";position:absolute;left:0;width:100%;height:2px;background:var(--text);transition:transform var(--transition);
+  }
+  .nav-icon::before{top:-7px}
+  .nav-icon::after{top:7px}
+  #nav-toggle:checked + .main-nav + .nav-toggle-label .nav-icon{
+    transform:rotate(45deg);
+  }
+  #nav-toggle:checked + .main-nav + .nav-toggle-label .nav-icon::before{
+    transform:rotate(90deg) translateX(1px);
+  }
+  #nav-toggle:checked + .main-nav + .nav-toggle-label .nav-icon::after{
+    transform:translateY(-8px) scaleX(0);
+  }
+}
+
+/* === REDUCED MOTION === */
+@media (prefers-reduced-motion: reduce){
+  *{transition:none!important;animation:none!important}
+  .hero::before{transition:none}
+}
+
+/* === SUBTLE ANIMATIONS: Zoom hero slowly on load === */
+@supports (transform: translateZ(0)){
+  @keyframes heroZoom {
+    from{ transform: scale(1) }
+    to{ transform: scale(1.06) }
+  }
+  .hero::before{ animation: heroZoom 24s ease-in-out infinite alternate; }
+}
